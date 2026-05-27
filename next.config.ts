@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/",
+        destination: "/app/experience-hub",
+        permanent: false,
+        basePath: false,
+      },
+      {
         source: "/medalverse-logo.svg",
         destination: "/app/assets/logos/medalverse-logo.svg",
         permanent: true,
