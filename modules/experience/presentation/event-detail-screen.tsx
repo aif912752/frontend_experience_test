@@ -267,17 +267,17 @@ export function EventDetailScreen({ eventId }: Props) {
       {!data ? (
         <EventDetailSkeleton />
       ) : (
-        <div className="flex min-h-0 gap-4 overflow-hidden">
-          <section className="min-w-0 flex-1 overflow-y-auto pr-1">
+        <div className="flex min-h-0 flex-col gap-4 xl:flex-row xl:overflow-hidden">
+          <section className="min-w-0 flex-1 xl:overflow-y-auto xl:pr-1">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <div className="relative h-[250px]">
+              <div className="relative h-[210px] sm:h-[250px]">
                 <Image src={event!.image} alt={event!.title} fill className="object-cover" />
               </div>
-              <div className="p-5">
-                <h1 className="text-3xl font-medium text-slate-800">{event!.title}</h1>
+              <div className="p-4 sm:p-5">
+                <h1 className="text-2xl font-medium text-slate-800 sm:text-3xl">{event!.title}</h1>
                 <p className="mt-1 text-sm text-slate-500">{event!.university}</p>
 
-                <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 text-sm text-slate-700">
+                <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 text-sm text-slate-700 sm:grid-cols-2">
                   <MetaRow icon={<CalendarClock size={18} />} label="Date & Time" value={`${event!.date} - ${event!.time}`} />
                   <MetaRow icon={<MapPin size={18} />} label="Location" value={event!.location} />
                   <MetaRow icon={<Calendar size={18} />} label="Registration Deadline" value={event!.date} />
@@ -378,7 +378,7 @@ export function EventDetailScreen({ eventId }: Props) {
                   </div>
                   <div ref={speakersScrollRef} className="flex gap-8 overflow-x-auto pb-2">
                     {data.speakers.map((speaker) => (
-                      <div key={speaker.id} className="min-w-[300px] max-w-[520px] py-2">
+                      <div key={speaker.id} className="min-w-[260px] max-w-[520px] py-2 sm:min-w-[300px]">
                         <div className="flex items-center gap-4">
                           <Image src={speaker.avatar} alt={speaker.name} width={36} height={36} className="rounded-full" />
                           <div className="min-w-0">
@@ -395,30 +395,30 @@ export function EventDetailScreen({ eventId }: Props) {
                 </Section>
 
                 <Section title="Organizer">
-                  <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/40 px-6 py-5">
-                    <div className="flex items-center gap-5">
+                  <div className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50/40 px-4 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-6">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
                       <Image src={data.organizer.avatar} alt={data.organizer.name} width={96} height={96} className="rounded-full" />
-                      <div>
+                      <div className="min-w-0">
                         <p className="inline-flex items-center gap-2 text-lg font-semibold text-slate-800">
                           {data.organizer.name}
                           {data.organizer.verified ? <VerifiedBadgeImage size={24} /> : null}
                         </p>
-                        <div className="mt-3 flex items-center text-slate-700">
+                        <div className="mt-3 grid grid-cols-2 gap-3 text-slate-700 sm:flex sm:items-center sm:gap-0">
                           <StatItem label="Followers" value={`${data.organizer.followers}`} />
-                          <Divider />
+                          <Divider className="hidden sm:block" />
                           <StatItem label="Events" value={`${data.organizer.events}`} />
-                          <Divider />
+                          <Divider className="hidden sm:block" />
                           <StatItem label="Hosting" value={`${data.organizer.hostingYears} Years`} />
-                          <Divider />
+                          <Divider className="hidden sm:block" />
                           <StatItem label="Credential Issued" value={`${data.organizer.events}`} />
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <button className="h-10 min-w-[120px] rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-700 shadow-[0_2px_10px_rgba(15,23,42,0.06)]" type="button">
+                    <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center">
+                      <button className="h-10 min-w-0 rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-700 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:min-w-[120px]" type="button">
                         Contact
                       </button>
-                      <button className="h-10 min-w-[120px] rounded-xl bg-slate-900 px-6 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(15,23,42,0.12)]" type="button">
+                      <button className="h-10 min-w-0 rounded-xl bg-slate-900 px-6 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(15,23,42,0.12)] sm:min-w-[120px]" type="button">
                         Follow
                       </button>
                     </div>
@@ -505,8 +505,8 @@ export function EventDetailScreen({ eventId }: Props) {
             </div>
           </section>
 
-          <aside className="w-[300px] shrink-0 overflow-y-auto">
-            <div className="sticky top-0 space-y-3">
+          <aside className="w-full shrink-0 xl:w-[300px] xl:overflow-y-auto">
+            <div className="space-y-3 xl:sticky xl:top-0">
               <div className="rounded-2xl border border-slate-200 bg-white p-4">
                 {isHistoryMode ? (
                   <>
@@ -751,14 +751,14 @@ export function EventDetailScreen({ eventId }: Props) {
 
 function EventDetailSkeleton() {
   return (
-    <div className="flex min-h-0 gap-4 overflow-hidden animate-pulse">
-      <section className="min-w-0 flex-1 overflow-y-auto pr-1">
+    <div className="flex min-h-0 flex-col gap-4 animate-pulse xl:flex-row xl:overflow-hidden">
+      <section className="min-w-0 flex-1 xl:overflow-y-auto xl:pr-1">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <Skeleton className="h-[250px] rounded-none" />
+          <Skeleton className="h-[210px] rounded-none sm:h-[250px]" />
           <div className="space-y-4 p-5">
             <Skeleton className="h-10 w-2/3 rounded-lg" />
             <Skeleton className="h-5 w-1/3 rounded-lg" />
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Skeleton className="h-16 rounded-xl border border-slate-200 bg-slate-50" />
               <Skeleton className="h-16 rounded-xl border border-slate-200 bg-slate-50" />
               <Skeleton className="h-16 rounded-xl border border-slate-200 bg-slate-50" />
@@ -780,7 +780,7 @@ function EventDetailSkeleton() {
         </div>
       </section>
 
-      <aside className="w-[300px] shrink-0 overflow-y-auto">
+      <aside className="w-full shrink-0 xl:w-[300px] xl:overflow-y-auto">
         <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
           <Skeleton className="h-20 rounded-xl" />
           <Skeleton className="h-20 rounded-xl" />
@@ -965,13 +965,13 @@ function MiniStat({ value, label }: { value: string; label: string }) {
 
 function StatItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="px-8 first:pl-0">
+    <div className="min-w-0 sm:px-8 sm:first:pl-0">
       <p className="text-sm text-slate-500">{label}</p>
       <p className="mt-1 text-sm font-semibold leading-none text-slate-800">{value}</p>
     </div>
   );
 }
 
-function Divider() {
-  return <span className="h-10 w-px bg-slate-200" />;
+function Divider({ className = "" }: { className?: string }) {
+  return <span className={`h-10 w-px bg-slate-200 ${className}`} />;
 }

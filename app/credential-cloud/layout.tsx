@@ -75,7 +75,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </aside>
 
         <main className="flex min-w-0 flex-1 overflow-hidden px-0 md:px-1.5">
-          <div className="min-w-0 flex-1 overflow-auto rounded-3xl px-2 pb-2">
+          <div className="min-w-0 flex-1 overflow-auto rounded-3xl px-2 pb-24 md:pb-2">
             <div className="mb-2 flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm lg:hidden">
               <h2 className="text-base font-medium text-[#3C3936]">
                 Credential Cloud

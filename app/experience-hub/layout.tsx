@@ -22,8 +22,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
       <div className="relative z-10 flex h-full overflow-hidden rounded-2xl shadow-sm">
         <AppMainSidebar userName={session.name} />
-        <main className="flex min-w-0 flex-1 overflow-hidden px-1.5">
-          <div className="min-w-0 flex-1 overflow-auto rounded-3xl px-2 pb-2">
+        <main className="flex min-w-0 flex-1 overflow-hidden px-0 md:px-1.5">
+          <div className="min-w-0 flex-1 overflow-auto rounded-3xl px-2 pb-24 md:pb-2">
             {children}
           </div>
         </main>
