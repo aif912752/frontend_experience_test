@@ -358,7 +358,7 @@ export function ExperienceContent() {
         <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3">
           <Search size={18} className="text-slate-400" />
           <input
-            className="h-11 w-full border-0 bg-transparent text-sm text-slate-700 outline-none"
+            className="h-11 w-full border-0 bg-transparent text-caption-caption-md font-normal text-slate-700 outline-none"
             placeholder="Search Event"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
@@ -393,7 +393,7 @@ export function ExperienceContent() {
       </div>
 
       <div className="mt-3 border-b border-slate-200 pb-2">
-        <div className="flex items-center gap-1 overflow-x-auto text-sm text-slate-400 sm:gap-2">
+        <div className="flex items-center gap-1 text-sm text-slate-400 sm:gap-2">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.key;
             return (

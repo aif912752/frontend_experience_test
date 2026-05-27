@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Medalverse Enterprise",
-  description: "Medalverse An end-to-end platform that turns experiences into verified credentials for university & job applications.",
+  title: "Experience Hub - Credential Cloud",
+  description: "Experience Hub - An end-to-end platform that turns experiences into verified credentials for university & job applications.",
   icons: {
     icon: "/app/assets/logos/medalverse-logo.svg",
     shortcut: "/app/assets/logos/medalverse-logo.svg",

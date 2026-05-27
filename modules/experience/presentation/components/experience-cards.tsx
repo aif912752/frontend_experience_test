@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, Calendar, CircleStar, Clock3, FileBadge2, MapPin, Medal, Trophy, Users } from "lucide-react";
+import { Bookmark, Calendar, Check, CircleStar, Clock3, FileBadge2, MapPin, Medal, Trophy, Users } from "lucide-react";
 import { DashboardEvent } from "@/modules/experience/domain/dashboard.types";
 import { isEventStillActive } from "../experience-content.utils";
 
@@ -14,9 +14,26 @@ function MetaIcon({ children }: { children: React.ReactNode }) {
 }
 
 function CardHero({ card }: { card: DashboardEvent }) {
+  const getRewardIcon = () => {
+    switch (card.rewardType) {
+      case "Medal":
+        return <Medal size={14} className="drop-shadow-[0_1px_1px_rgba(15,23,42,0.35)]" />;
+      case "Trophy":
+        return <Trophy size={14} className="drop-shadow-[0_1px_1px_rgba(15,23,42,0.35)]" />;
+      case "Badge":
+        return <CircleStar size={14} className="drop-shadow-[0_1px_1px_rgba(15,23,42,0.35)]" />;
+      case "Certificate":
+        return <FileBadge2 size={14} className="drop-shadow-[0_1px_1px_rgba(15,23,42,0.35)]" />;
+      default:
+        return null;
+    }
+  };
+
+  const rewardIcon = getRewardIcon();
+
   return (
     <div
-      className={`relative h-[136px] shrink-0 bg-gradient-to-br ${card.theme}`}
+      className={`relative h-[136px] shrink-0 bg-linear-to-br ${card.theme}`}
       style={{
         backgroundImage: `linear-gradient(145deg, rgba(15,23,42,0.15), rgba(15,23,42,0.15)), url('${card.image}')`,
         backgroundSize: "cover",
@@ -29,14 +46,11 @@ function CardHero({ card }: { card: DashboardEvent }) {
         </span>
       ) : null}
       <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
-        {[Medal, Trophy, CircleStar, FileBadge2].map((Icon, index) => (
-          <span
-            key={`${card.id}-${index}`}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/65 bg-white/8 text-white shadow-[0_6px_18px_rgba(15,23,42,0.18)] backdrop-blur-md"
-          >
-            <Icon size={14} className="drop-shadow-[0_1px_1px_rgba(15,23,42,0.35)]" />
+        {rewardIcon && (
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/65 bg-white/8 text-white shadow-[0_6px_18px_rgba(15,23,42,0.18)] backdrop-blur-md">
+            {rewardIcon}
           </span>
-        ))}
+        )}
       </div>
     </div>
   );
@@ -105,7 +119,10 @@ export function EventCard({
               <MetaIcon><Users size={10} /></MetaIcon>{card.seats}
             </li>
           </ul>
-          <p className={`mt-auto pt-3 text-[14px] font-semibold ${card.price.includes("Free") ? "text-emerald-600" : "text-cyan-700"}`}>{card.price}</p>
+          <div className={`mt-auto pt-3 flex items-center gap-1.5 ${card.price.includes("Free") ? "text-emerald-600" : "text-cyan-700"}`}>
+            {card.price.includes("Free") && <Check size={12} />}
+            <span className="text-caption-caption-sm font-normal">{card.price}</span>
+          </div>
         </div>
       </article>
     </Link>

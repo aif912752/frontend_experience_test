@@ -27,6 +27,7 @@ export function EventDetailScreen({ eventId }: Props) {
   const [credentialIndex, setCredentialIndex] = useState(0);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
   const [showOutcomesDialog, setShowOutcomesDialog] = useState(false);
+  const [expandedOutcomeIndex, setExpandedOutcomeIndex] = useState(0);
   const [claimedIds, setClaimedIds] = useState<string[]>([]);
   const [showClaimDialog, setShowClaimDialog] = useState(false);
   const [claimDialogTab, setClaimDialogTab] = useState<"credential" | "event">("credential");
@@ -428,7 +429,7 @@ export function EventDetailScreen({ eventId }: Props) {
                   <p className="text-sm font-semibold text-slate-700">{data.venue.name}</p>
                   <p className="text-sm text-slate-500">{data.venue.address}</p>
                   <div className="relative mt-3 h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                    <Image src="/assets/maps/bangkok-map.svg" alt="Bangkok map" fill className="object-cover" />
+                    <Image src="/app/assets/maps/bangkok-map.svg" alt="Bangkok map" fill className="object-cover" />
                   </div>
                 </Section>
 
@@ -601,7 +602,7 @@ export function EventDetailScreen({ eventId }: Props) {
                         </span>
                       </div>
                       <div className="relative -mt-9 mb-2 ml-2 flex h-[84px] w-[84px] items-center justify-center rounded-full border-4 border-white bg-[#8fb1d5]">
-                        <Image src="/assets/icons/cone.svg" alt="Cone" width={50} height={50} className="h-[50px] w-[50px]" />
+                        <Image src="/app/assets/icons/cone.svg" alt="Cone" width={50} height={50} className="h-[50px] w-[50px]" />
                       </div>
                       <p className="text-[16px] font-semibold leading-8 text-slate-800">{activeCredential.title}</p>
                       <p className="mt-1 line-clamp-3 text-[13px] leading-5 text-slate-500">
@@ -667,36 +668,47 @@ export function EventDetailScreen({ eventId }: Props) {
       )}
 
       {showOutcomesDialog && data ? (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/35 p-4">
+        <div className="fixed inset-0 z-120 flex items-center justify-center bg-slate-900/35 p-4">
           <div className="w-full max-w-[640px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-            <div className="flex items-start justify-between border-b border-slate-200 px-4 py-3">
-              <h3 className="text-3xl font-semibold leading-none text-slate-800">
+            <div className="flex items-start justify-between border-b border-slate-200 px-6 py-4">
+              <h3 className="text-heading-h3 text-[#3C3936]">
                 Outcomes &amp; Benefits
               </h3>
               <button
                 type="button"
                 onClick={() => setShowOutcomesDialog(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600"
               >
                 ×
               </button>
             </div>
 
-            <div className="max-h-[62vh] overflow-y-auto bg-[#eaf4ff] px-4 py-4">
-              <div className="space-y-2.5">
+            <div className="max-h-[62vh] overflow-y-auto bg-[#eaf4ff] px-6 py-4">
+              <div className="flex flex-col justify-center items-start gap-1 w-full">
                 {data.outcomes.map((item, index) => (
-                  <div key={`${index}-${item}`} className="rounded-xl border border-[#bfdcff] bg-[#f7fbff] p-2.5">
-                    <p className="text-sm leading-6 text-[#2d5c9b]">{item}</p>
+                  <div
+                    key={`${index}-${item}`}
+                    className="rounded-xl border border-[#bfdcff] bg-[#f7fbff] p-4 cursor-pointer transition-all hover:border-[#a0c4ff] w-full"
+                    onClick={() => setExpandedOutcomeIndex(expandedOutcomeIndex === index ? -1 : index)}
+                  >
+                    <p className="text-sm font-semibold text-[#3C7ACB]">
+                      {item.split('\n')[0]}
+                    </p>
+                    {expandedOutcomeIndex === index && (
+                      <p className="mt-3 text-sm leading-6 text-[#4A90E2]">
+                        {item}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center justify-end border-t border-slate-200 px-4 py-3">
+            <div className="flex items-center justify-end border-t border-slate-200 px-6 py-3">
               <button
                 type="button"
                 onClick={() => setShowOutcomesDialog(false)}
-                className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-200 bg-white px-6 text-sm font-medium text-slate-700"
+                className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-200 bg-white px-6 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 Close
               </button>
@@ -828,7 +840,7 @@ function OverviewBlock({
       <div className="relative">
         <p ref={textRef} className={`${expanded ? "" : "line-clamp-6"} text-sm leading-8 text-slate-600`}>{text}</p>
         {!expanded && canExpand ? (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/85 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-white via-white/85 to-transparent" />
         ) : null}
       </div>
       {canExpand ? (

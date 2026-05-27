@@ -5,6 +5,8 @@ export type EventType =
   | "Short Course"
   | "Bootcamp"
   | "Workshop"
+  | "Hackathon"
+  | "Competition"
   | "Internship"
   | "Volunteer Program"
   | "Social Event"
@@ -47,6 +49,7 @@ export type DashboardEvent = {
   type: EventType;
   field: EventField;
   level: EventLevel;
+  rewardType?: "Certificate" | "Trophy" | "Medal" | "Badge";
   city: string;
   country: string;
 };

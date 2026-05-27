@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, LayoutGrid } from "lucide-react";
+import { Bell, LayoutGrid, Cloudy, Goal } from "lucide-react";
 import { UserMenuPopover } from "@/components/UserMenuPopover";
 
 type Props = {
@@ -14,6 +14,12 @@ function isActive(pathname: string, href: string) {
   if (href === "/experience-hub") {
     return pathname.startsWith("/experience-hub");
   }
+  if (href === "/credential-cloud") {
+    return pathname.startsWith("/credential-cloud");
+  }
+  if (href === "/mission-room") {
+    return pathname.startsWith("/mission-room");
+  }
   return pathname === href;
 }
 
@@ -21,20 +27,33 @@ export function AppMainSidebar({ userName }: Props) {
   const pathname = usePathname();
 
   return (
-    <aside className="relative z-[10000] flex w-[86px] shrink-0 flex-col items-center rounded-r-2xl border-r border-slate-200 bg-white px-2 py-4 shadow-sm">
+    <aside className="relative z-50 flex w-[86px] shrink-0 flex-col items-center border-r border-slate-200 bg-white px-2 py-4 shadow-sm">
       <div className="flex w-full justify-center">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white">
           <Image
-            src="/app/assets/logos/medalverse-logo.svg"
+            src="/assets/logos/medalverse-logo.svg"
             alt="Medalverse Logo"
             width={26}
             height={26}
+            className="h-6 w-6"
           />
         </div>
       </div>
 
       <div className="flex w-full flex-1 items-center justify-center">
         <nav className="flex w-full flex-col gap-3">
+          <SidebarItem
+            href="/credential-cloud"
+            icon={Cloudy}
+            label="Credential Cloud"
+            active={isActive(pathname, "/credential-cloud")}
+          />
+          <SidebarItem
+            href="/mission-room"
+            icon={Goal}
+            label="Mission Room"
+            active={isActive(pathname, "/mission-room")}
+          />
           <SidebarItem
             href="/experience-hub"
             icon={LayoutGrid}
@@ -72,7 +91,7 @@ function SidebarItem({
   return (
     <Link
       href={href}
-      className={`group flex w-full flex-col items-center gap-1 rounded-xl px-1 py-2 text-center text-caption-caption-sm transition-colors duration-200 ${
+      className={`group flex w-full flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-center text-caption-caption-sm transition-colors duration-200 ${
         active
           ? "bg-background-bg-brand-primary text-text-brand-primary"
           : "text-text-tertiary hover:bg-background-bg-active hover:text-text-secondary-hover"

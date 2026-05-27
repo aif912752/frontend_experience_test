@@ -46,7 +46,7 @@ export const mockCriticalStorage: StorageMockData = {
 };
 
 export function StorageWidget() {
-  const [isCriticalMock, setIsCriticalMock] = useState(false);
+  const [isCriticalMock] = useState(false);
   const [showPopover, setShowPopover] = useState(false);
   const MIN_PX = 4;
 
@@ -56,16 +56,7 @@ export function StorageWidget() {
 
   return (
     <>
-      {/* Toggle State (Dev) */}
-      <button
-        onClick={() => setIsCriticalMock(!isCriticalMock)}
-        className="mb-4 text-[10px] text-slate-400 underline"
-      >
-        Toggle State (Dev)
-      </button>
-
-
-      <div className="relative mt-auto border-t border-slate-100 pt-4 px-4 pb-2">
+      <div className="relative mt-auto px-2 pb-2 pt-4">
         
         {/* --- Widget Button --- */}
         <div
@@ -81,7 +72,7 @@ export function StorageWidget() {
               <Cloud size={16} className="" />
               Storage
             </span>
-            <span className="text-[10px] leading-none text-right text-text-secondary">{data.totalGB} GB</span>
+              <span className="text-right text-[10px] leading-none text-text-secondary">{data.totalGB} GB</span>
           </div>
 
           {isCritical && (

@@ -73,12 +73,13 @@ export function buildClaimFormsForEvent(card: DashboardEvent): ClaimDialogForm[]
   const heldDate = toDateInputValue(card.date);
   const participationMode = card.location.toLowerCase().includes("online") ? "Online" : "Onsite";
   const organizationAbbreviation = buildOrganizationAbbreviation(card.university);
+  const credentialCategory = card.rewardType ?? "Certificate";
 
   const base: ClaimDialogForm = {
     credentialCode: `MDV${Math.floor(100000 + Math.random() * 900000)}`,
     recipientName: "Daniel Lee",
-    credentialName: card.title,
-    credentialCategory: "Trophy",
+    credentialName: `${card.title} ${credentialCategory}`,
+    credentialCategory,
     organizationAbbreviation,
     organizationName: card.university,
     rank: "Participant",
@@ -100,10 +101,13 @@ export function buildClaimFormsForEvent(card: DashboardEvent): ClaimDialogForm[]
     {
       ...base,
       credentialCode: `MDV${Math.floor(100000 + Math.random() * 900000)}`,
-      credentialName: `${card.title} - Excellence Award`,
-      credentialCategory: "Certificate",
-      rank: "Top Performer",
-      keyLearning: `Demonstrated advanced capability and leadership during ${card.title}.`,
+      credentialName:
+        credentialCategory === "Trophy" || credentialCategory === "Medal"
+          ? `${card.title} - Finalist Recognition`
+          : `${card.title} - Completion Record`,
+      credentialCategory: credentialCategory === "Trophy" || credentialCategory === "Medal" ? credentialCategory : "Certificate",
+      rank: credentialCategory === "Trophy" || credentialCategory === "Medal" ? "Finalist" : "Participant",
+      keyLearning: `Demonstrated practical capability and completed the required activities for ${card.title}.`,
     },
   ];
 }

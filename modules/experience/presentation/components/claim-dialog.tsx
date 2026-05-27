@@ -55,7 +55,7 @@ export function ClaimDialog({
   tab,
   isSubmitting,
   finalActionLabel = "Claim",
-  showProgressDots = false,
+  showProgressDots = true,
   onClose,
   onPrev,
   onNext,
@@ -72,26 +72,29 @@ export function ClaimDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-900/35 p-4">
+    <div className="fixed inset-0 z-10000 flex items-center justify-center bg-slate-900/35 p-4">
       {forms.length > 1 ? (
         <button
           type="button"
           onClick={onPrev}
           disabled={activeIndex === 0}
-          className="mr-3 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/80 bg-white/95 text-slate-600 shadow-xl disabled:cursor-not-allowed disabled:opacity-35"
+          className="mr-6 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/80 bg-white/95 text-slate-600 shadow-xl disabled:cursor-not-allowed disabled:opacity-35"
           aria-label="Previous credential"
         >
           <ChevronLeft size={20} />
         </button>
       ) : null}
 
-      <CredentialEditorDialogShell
-        title="Medalverse Credential"
-        subtitle="Don't worry - you can edit all information later."
-        onClose={onClose}
-        body={
-          <>
-          <div className="mb-4 flex justify-center">
+      <div className="relative w-full max-w-[700px]">
+        <CredentialEditorDialogShell
+          title="Medalverse Credential"
+          subtitle="Don't worry - you can edit all information later."
+          onClose={onClose}
+          className="w-full"
+          bodyClassName="max-h-[68vh] overflow-y-auto bg-[#eaf4ff] px-5 py-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          body={
+            <>
+            <div className="mb-4 flex justify-center">
             <div className="flex h-[172px] w-[172px] items-center justify-center rounded-full border-4 border-white bg-[#98bbdf] shadow-[0_12px_30px_rgba(59,130,246,0.18)]">
               <Image src="/app/assets/icons/cone.svg" alt="Cone" width={86} height={86} className="h-[86px] w-[86px] object-contain" />
             </div>
@@ -107,7 +110,7 @@ export function ClaimDialog({
             >
               Credential Details
               <span
-                className={`absolute inset-x-2 -bottom-[1px] h-0.5 origin-left rounded-full bg-[#3C7ACB] transition-transform duration-300 ${
+                className={`absolute inset-x-2 -bottom-px h-0.5 origin-left rounded-full bg-[#3C7ACB] transition-transform duration-300 ${
                   tab === "credential" ? "scale-x-100" : "scale-x-0"
                 }`}
               />
@@ -121,7 +124,7 @@ export function ClaimDialog({
             >
               Event Details
               <span
-                className={`absolute inset-x-2 -bottom-[1px] h-0.5 origin-left rounded-full bg-[#3C7ACB] transition-transform duration-300 ${
+                className={`absolute inset-x-2 -bottom-px h-0.5 origin-left rounded-full bg-[#3C7ACB] transition-transform duration-300 ${
                   tab === "event" ? "scale-x-100" : "scale-x-0"
                 }`}
               />
@@ -196,27 +199,28 @@ export function ClaimDialog({
         }
       />
 
+        {showProgressDots && forms.length > 1 ? (
+          <div className="absolute -bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-2">
+            {forms.map((_, index) => (
+              <span
+                key={`claim-dot-${index}`}
+                className={`rounded-full transition-colors ${index === activeIndex ? "h-2 w-6 bg-[#3C7ACB]" : "h-2 w-2 bg-[#BDBDBD]"}`}
+              />
+            ))}
+          </div>
+        ) : null}
+      </div>
+
       {forms.length > 1 ? (
         <button
           type="button"
           onClick={onNext}
           disabled={activeIndex >= forms.length - 1}
-          className="ml-3 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/80 bg-white/95 text-slate-600 shadow-xl disabled:cursor-not-allowed disabled:opacity-35"
+          className="ml-6 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/80 bg-white/95 text-slate-600 shadow-xl disabled:cursor-not-allowed disabled:opacity-35"
           aria-label="Next credential"
         >
           <ChevronRight size={20} />
         </button>
-      ) : null}
-
-      {showProgressDots && forms.length > 1 ? (
-        <div className="pointer-events-none absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2">
-          {forms.map((_, index) => (
-            <span
-              key={`claim-dot-${index}`}
-              className={`h-2 w-2 rounded-full transition-colors ${index === activeIndex ? "bg-[#3b82f6]" : "bg-slate-300"}`}
-            />
-          ))}
-        </div>
       ) : null}
     </div>
   );
