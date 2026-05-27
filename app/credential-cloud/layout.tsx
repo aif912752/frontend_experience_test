@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { AppMainSidebar } from "@/components/AppMainSidebar";
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { StorageWidget } from "@/components/StorageWidget";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [activeTab, setActiveTab] = useState<"portfolio" | "credentials" | "experiences" | "references">("credentials");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <div className="relative h-screen w-full overflow-hidden p-2">
@@ -28,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <AppMainSidebar userName="User" />
         
         {/* Secondary Sidebar */}
-        <aside className="w-[220px] shrink-0 border-r border-slate-200 bg-white/82 backdrop-blur-sm">
+        <aside className="hidden w-[220px] shrink-0 border-r border-slate-200 bg-white/82 backdrop-blur-sm lg:block">
           <div className="flex h-full flex-col p-3">
             {/* Header */}
             <div className="mb-4 flex items-center justify-between rounded-2xl bg-white px-3 py-2.5">
@@ -73,12 +74,96 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </aside>
 
-        <main className="flex min-w-0 flex-1 overflow-hidden px-1.5">
+        <main className="flex min-w-0 flex-1 overflow-hidden px-0 md:px-1.5">
           <div className="min-w-0 flex-1 overflow-auto rounded-3xl px-2 pb-2">
+            <div className="mb-2 flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm lg:hidden">
+              <h2 className="text-base font-medium text-[#3C3936]">
+                Credential Cloud
+              </h2>
+              <button
+                type="button"
+                className="text-[#757575] hover:text-slate-700"
+                aria-label="Open menu"
+                onClick={() => setIsMobileMenuOpen(true)}
+              >
+                <Menu size={18} />
+              </button>
+            </div>
             {children}
           </div>
         </main>
       </div>
+
+      {isMobileMenuOpen ? (
+        <div className="fixed inset-0 z-[9999] lg:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 bg-slate-950/25"
+            aria-label="Close menu"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+          <aside className="absolute right-3 top-3 flex max-h-[calc(100vh-24px)] w-[280px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+              <h2 className="text-base font-medium text-[#3C3936]">
+                Credential Cloud
+              </h2>
+              <button
+                type="button"
+                className="text-[#757575] hover:text-slate-700"
+                aria-label="Close menu"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-3">
+              <nav className="space-y-1">
+                <SidebarItem
+                  icon={<PortfolioIcon />}
+                  label="Portfolios"
+                  active={activeTab === "portfolio"}
+                  onClick={() => {
+                    setActiveTab("portfolio");
+                    setIsMobileMenuOpen(false);
+                  }}
+                />
+                <SidebarItem
+                  icon={<CredentialsIcon />}
+                  label="Credentials"
+                  active={activeTab === "credentials"}
+                  onClick={() => {
+                    setActiveTab("credentials");
+                    setIsMobileMenuOpen(false);
+                  }}
+                />
+                <SidebarItem
+                  icon={<ExperiencesIcon />}
+                  label="Experiences"
+                  active={activeTab === "experiences"}
+                  onClick={() => {
+                    setActiveTab("experiences");
+                    setIsMobileMenuOpen(false);
+                  }}
+                />
+                <SidebarItem
+                  icon={<ReferencesIcon />}
+                  label="References"
+                  active={activeTab === "references"}
+                  onClick={() => {
+                    setActiveTab("references");
+                    setIsMobileMenuOpen(false);
+                  }}
+                />
+              </nav>
+
+              <div className="mt-auto pt-6">
+                <StorageWidget />
+              </div>
+            </div>
+          </aside>
+        </div>
+      ) : null}
       
     </div>
   );

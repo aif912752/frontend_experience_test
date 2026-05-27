@@ -55,27 +55,27 @@ export function CredentialCloudContent() {
   }, [searchQuery]);
 
   return (
-    <div className="flex min-h-full flex-col gap-6 pb-1 pt-3">
-      <div className="rounded-2xl border border-slate-100 bg-white px-7 py-3 shadow-[0_14px_40px_rgba(35,72,105,0.06)]">
-        <div className="flex items-center justify-between gap-4">
+    <div className="flex min-h-full flex-col gap-4 pb-1 pt-0 md:gap-6 md:pt-3">
+      <div className="rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-[0_14px_40px_rgba(35,72,105,0.06)] md:px-7">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href="/experience-hub"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-base font-medium text-stone-800 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:bg-slate-50"
+            className="inline-flex h-11 w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-base font-medium text-stone-800 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:bg-slate-50"
           >
             <ArrowLeft size={18} />
             Back
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center">
             <button
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-base font-medium text-stone-800 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:bg-slate-50"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-stone-800 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:bg-slate-50 sm:text-base"
               type="button"
             >
               <Pencil size={18} />
               Edit Event
             </button>
             <button
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-base font-medium text-stone-800 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:bg-slate-50"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-stone-800 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:bg-slate-50 sm:text-base"
               type="button"
             >
               <Share2 size={18} />
@@ -85,8 +85,8 @@ export function CredentialCloudContent() {
         </div>
       </div>
 
-      <section className="rounded-2xl bg-white p-7 shadow-[0_16px_42px_rgba(44,87,120,0.06)]">
-        <div className="grid gap-9 lg:grid-cols-[390px_1fr] xl:grid-cols-[460px_1fr]">
+      <section className="rounded-2xl bg-white p-4 shadow-[0_16px_42px_rgba(44,87,120,0.06)] md:p-7">
+        <div className="grid gap-6 lg:grid-cols-[390px_1fr] lg:gap-9 xl:grid-cols-[460px_1fr]">
           <div className="min-w-0">
             <div className="relative aspect-[1.56] overflow-hidden rounded-lg bg-slate-100">
               <Image
@@ -118,11 +118,11 @@ export function CredentialCloudContent() {
             </div>
           </div>
 
-          <div className="min-w-0 py-5">
-            <h1 className="text-[34px] font-semibold leading-tight text-[#3C3936]">
+          <div className="min-w-0 py-2 md:py-5">
+            <h1 className="text-2xl font-semibold leading-tight text-[#3C3936] md:text-[34px]">
               {event.title}
             </h1>
-            <p className="mt-5 max-w-[72ch] text-[17px] leading-7 text-[#757575]">
+            <p className="mt-4 max-w-[72ch] text-sm leading-6 text-[#757575] md:mt-5 md:text-[17px] md:leading-7">
               {event.description}
             </p>
 
@@ -142,8 +142,8 @@ export function CredentialCloudContent() {
       </section>
 
       <section className="flex min-h-0 flex-1 flex-col">
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <h2 className="text-[34px] font-semibold leading-none text-[#3C3936]">
+        <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="text-3xl font-semibold leading-none text-[#3C3936] md:text-[34px]">
             Credentials
           </h2>
           <button
@@ -155,7 +155,7 @@ export function CredentialCloudContent() {
           </button>
         </div>
 
-        <div className="mb-6 flex items-center gap-3">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <label className="relative block min-w-0 flex-1">
             <Search
               className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
@@ -184,9 +184,11 @@ export function CredentialCloudContent() {
           ))}
         </div>
 
-        <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center rounded-2xl bg-white px-7 py-4 shadow-[0_12px_34px_rgba(35,72,105,0.05)]">
-          <span className="text-sm text-stone-500">Page 1 of 10</span>
-          <div className="flex items-center gap-4 justify-self-center">
+        <div className="mt-7 grid grid-cols-1 gap-3 rounded-2xl bg-white px-4 py-4 shadow-[0_12px_34px_rgba(35,72,105,0.05)] sm:grid-cols-[1fr_auto_1fr] sm:items-center md:px-7">
+          <span className="text-center text-sm text-stone-500 sm:text-left">
+            Page 1 of 10
+          </span>
+          <div className="flex items-center justify-center gap-1 sm:gap-4 sm:justify-self-center">
             <button
               className="flex h-9 w-9 items-center justify-center rounded-full text-slate-300 transition hover:bg-slate-50"
               type="button"
@@ -197,7 +199,7 @@ export function CredentialCloudContent() {
             {[1, 2, 3].map((page) => (
               <button
                 key={page}
-                className={`flex h-11 w-11 items-center justify-center rounded-full text-sm font-medium transition ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium transition sm:h-11 sm:w-11 ${
                   page === 1
                     ? "bg-blue-50 text-blue-500"
                     : "text-stone-500 hover:bg-slate-50"
@@ -211,7 +213,7 @@ export function CredentialCloudContent() {
             {[8, 9, 10].map((page) => (
               <button
                 key={page}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-medium text-stone-500 transition hover:bg-slate-50"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium text-stone-500 transition hover:bg-slate-50 sm:h-11 sm:w-11"
                 type="button"
               >
                 {page}
